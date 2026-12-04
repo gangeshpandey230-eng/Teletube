@@ -179,33 +179,8 @@ console.log("TeleTube Connected Successfully");
   <button onclick="uploadVideo()">Upload Video</button>
   <p id="uploadStatus"></p>
 </div>
-
-<script>
-async function uploadVideo() {
-  const file = document.getElementById("videoFile").files[0];
-  const title = document.getElementById("videoTitle").value;
-
-  if (!file || !title) {
-    alert("Video aur title select karein");
-    return;
-  }
-
-  document.getElementById("uploadStatus").innerText = "Uploading...";
-
-  const fileName = Date.now() + "_" + file.name;
-
-  const { data, error } = await supabaseClient.storage
-    .from("videos")
-    .upload(fileName, file);
-
-  if (error) {
-    document.getElementById("uploadStatus").innerText = error.message;
-    return;
-  }
-
-  document.getElementById("uploadStatus").innerText = "Video uploaded successfully!";
-}
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 </body>
 </html>
 
